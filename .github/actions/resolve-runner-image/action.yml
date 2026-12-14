@@ -25,11 +25,11 @@ runs:
       shell: bash
       env:
         SOURCE_URL: ${{ inputs.source_url }}
-        RUNNER_OS: ${{ inputs.os }}
+        RESOLVE_RUNNER_OS: ${{ inputs.os }}
       run: |
         set -euo pipefail
 
-        python3 - "$SOURCE_URL" "$RUNNER_OS" <<'PY' >> "$GITHUB_OUTPUT"
+        python3 - "$SOURCE_URL" "$RESOLVE_RUNNER_OS" <<'PY' >> "$GITHUB_OUTPUT"
         import re
         import sys
         import urllib.request
